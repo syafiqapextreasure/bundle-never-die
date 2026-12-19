@@ -1,14 +1,11 @@
 import { mkdir, rm, cp, writeFile, readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
-import { event, routes, meta, vendors, additionalVendors } from './src/data.mjs';
+import { event, routes, meta, vendors } from './src/data.mjs';
 import { header, footer, home, about, program, highlights, gallery, community, esc } from './src/pages.mjs';
 await mkdir('dist',{recursive:true});
 await cp('public','dist',{recursive:true});
 await writeFile('dist/downloads/vendor-2026.txt',[
- 'BUNDLE NEVERDIE FESTIVAL · KULIM 2026','', 'SENARAI UTAMA',...vendors,'',
- 'NAMA TAMBAHAN DALAM REKOD TAPAK',
- 'Sesetengah nama mungkin merujuk kepada vendor dalam senarai utama dengan ejaan yang berbeza.',
- ...additionalVendors,''
+ 'BUNDLE NEVERDIE FESTIVAL · KULIM 2026','', 'SENARAI VENDOR',...vendors,''
 ].join('\n'));
 const pageFns={'/':home,'/tentang':about,'/program':program,'/sorotan':highlights,'/galeri':gallery,'/komuniti':community};
 let article='/assets/media-2025-clip.webp';

@@ -6,7 +6,7 @@ import {resolve,dirname,join,relative} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import worker from '../src/worker.mjs';
 import {routes} from '../src/data.mjs';
-import {albums,vendors,additionalVendors} from '../src/data.mjs';
+import {albums,vendors} from '../src/data.mjs';
 const env={ASSETS:{async fetch(request){const url=new URL(request.url);const file='dist/'+(url.pathname==='/'?'index.html':url.pathname.slice(1)+(url.pathname.includes('.')?'':'.html'));try{return new Response(request.method==='HEAD'?null:await readFile(file),{headers:{'content-type':file.endsWith('.html')?'text/html':'application/octet-stream'}});}catch{return new Response(await readFile('dist/404.html'),{status:404,headers:{'content-type':'text/html'}});}}}};
 const request=(path,options={})=>worker.fetch(new Request('https://festival.example'+path,options),env);
 
@@ -102,15 +102,16 @@ test('unique gallery media have working previews, captions and full files',async
  }
 });
 
-test('Komuniti renders both 2026 records and offers a matching text download',async()=>{
+test('Komuniti shows a single alphabetical 2026 directory with a matching download',async()=>{
  const html=await (await request('/komuniti')).text();
  const file=await readFile('dist/downloads/vendor-2026.txt','utf8');
  assert.match(html,/ARKIB 2026/);
- assert.equal((html.match(/<li value=/g)||[]).length,vendors.length+additionalVendors.length);
- for(const name of [...vendors,...additionalVendors]){
-  assert.ok(html.includes(`<b>${name}</b>`));
-  assert.ok(file.split('\n').includes(name));
- }
+ assert.equal((html.match(/class="directory-list"/g)||[]).length,1);
+ assert.doesNotMatch(html+file,/Nama tambahan dalam rekod tapak|Sesetengah nama mungkin|Senarai utama/i);
+ assert.ok(vendors.includes('Acap') && vendors.includes('Cikgu Nasir'));
+ const rows=[...html.matchAll(/<li value="(\d+)"><span aria-hidden="true">(\d+)<\/span><b>(.*?)<\/b>/g)];
+ assert.deepEqual(rows.map(m=>m.slice(1)),vendors.map((name,i)=>[String(i+1),String(i+1).padStart(3,'0'),name]));
+ assert.deepEqual(file.trim().split('\n').slice(3),[...vendors].sort((a,b)=>a.localeCompare(b,'ms')));
  assert.match(await (await request('/tentang')).text(),/href="\/komuniti#direktori"/);
 });
 test('all headers download the Vol. 09 poster and six headings are vector assets',async()=>{

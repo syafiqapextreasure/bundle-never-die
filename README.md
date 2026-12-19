@@ -51,7 +51,7 @@ In Search Console, verify the Domain property `bundleneverdie.com` using Google'
 - `/sorotan` — separate past events, international support and media
 - `/galeri` — photo albums, keyboard-accessible lightbox and five event videos; linked only from Sorotan
 
-Edit content in `src/data.mjs` and `src/pages.mjs`; edit styles in `public/styles.css`. `content/vendors.txt` and `content/vendors-tambahan.txt` supply the two parts of the 2026 directory. The full transcription is also downloadable. This is **not** a confirmed 2027 vendor list.
+Edit content in `src/data.mjs` and `src/pages.mjs`. Edit styles in `public/styles.css`. The 2026 directory and its downloadable list both use `content/vendors.txt`, one vendor name per line.
 
 Article hours, admission fees and the detailed 2027 schedule remain unannounced. The Kita Reporters card opens the supplied clipping because an original article URL could not be verified. If a verified URL becomes available, save it in `content/kita-article-url.txt` and change that card's label to “Baca artikel”.
 

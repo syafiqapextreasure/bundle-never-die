@@ -1,6 +1,6 @@
 import { heroCarousel } from './carousels.mjs';
 import { readFileSync } from 'node:fs';
-import { event, albums, faq, vendors, additionalVendors } from './data.mjs';
+import { event, albums, faq, vendors } from './data.mjs';
 export const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const base='public/assets/';
 const manifest=JSON.parse(readFileSync(base+'asset-manifest.json','utf8'));
@@ -37,14 +37,13 @@ function vendorPreview(compact=false){
  const names=['Cikgu Nasir','Bundle Station','Pipers.my','Apai Jitra','ND Bundle','Crossover','Muck Seed','The Paklong Bundlerians','Life Style Bundle','Wandotco','Wak Jamili','Edie Clockwork'];
  return `<section class="vendor-card paper-card" id="vendor">${heading('KOMUNITI VENDOR 2026')}<span class="tag">ARKIB 2026</span><p class="italic">Sebahagian komuniti vendor 2026</p><ol class="vendor-preview">${names.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${button('Lihat senarai penuh 2026','/komuniti#direktori')}</section>`;
 }
-function vendorSection(title,names,note=''){
- return `<section class="directory-list"><h3>${title} <span>${names.length}</span></h3>
- ${note?`<p>${note}</p>`:''}
+function vendorSection(names){
+ return `<section class="directory-list"><h3>Senarai vendor <span>${names.length}</span></h3>
  <ol>${names.map((name,i)=>`<li value="${i+1}"><span aria-hidden="true">${String(i+1).padStart(3,'0')}</span><b>${esc(name)}</b></li>`).join('')}</ol></section>`;
 }
 
 export function community(){
- const letters=[...new Set([...vendors,...additionalVendors].map(name=>name[0].toUpperCase()))].sort();
+ const letters=[...new Set(vendors.map(name=>name[0].toUpperCase()))].sort();
  return `<main id="main" class="community-page">${breadcrumb('Komuniti')}
  <section class="vendor-intro">
   <div><span class="tag">KULIM &nbsp; ★ &nbsp; ARKIB 2026</span>
@@ -62,8 +61,7 @@ export function community(){
    </div>
    <p role="status" id="vendor-status"></p>
   </div>
-  ${vendorSection('Senarai utama',vendors)}
-  ${vendorSection('Nama tambahan dalam rekod tapak',additionalVendors,'Sesetengah nama mungkin merujuk kepada vendor dalam senarai utama dengan ejaan yang berbeza.')}
+  ${vendorSection(vendors)}
  </section>
  <div class="join-community"><h2>Sertai komuniti</h2>${button('Facebook Brotherhood',event.group)}</div>
  ${closing()}</main>`;

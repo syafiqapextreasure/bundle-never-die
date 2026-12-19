@@ -28,7 +28,6 @@
 .directory-list h3{display:flex;align-items:center;gap:.6rem;font-size:clamp(26px,2.4vw,42px);margin-bottom:.4rem}
 .directory-list h3 span{color:var(--red);font:500 .75em var(--label);border:1px solid;padding:0 .4em}
 .directory-list h3:after{content:'';flex:1;height:1px;background:var(--line)}
-.directory-list p{font-size:max(16px,.8rem);font-style:italic;margin:0 0 .7rem}
 .directory-list ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;margin:0;column-gap:1.25rem}
 .directory-list li{display:flex;align-items:baseline;gap:.55rem;padding:.52rem .1rem;border-bottom:1px solid #ac8b5c80;overflow-wrap:anywhere}
 .directory-list li span{color:var(--red);font:500 max(15px,.72rem) var(--label);letter-spacing:.05em}

@@ -13,23 +13,18 @@ for(const dialog of $$('dialog')){
 const tools=$('#vendor-tools');
 if(tools){
  const field=$('#vendor-search'), letters=$$('[data-initial]',tools);
- const sections=$$('.directory-list').map(section=>({
-  section, entries:$$('li',section).map(item=>({item,name:$('b',item).textContent.toLowerCase()}))
- }));
+ const section=$('.directory-list');
+ const entries=$$('li',section).map(item=>({item,name:$('b',item).textContent.toLowerCase()}));
  function filter(initial=''){
   const query=field.value.trim().toLowerCase();
   let total=0;
   for(const button of letters)button.setAttribute('aria-pressed',String(button.dataset.initial===initial));
-  for(const {section,entries} of sections){
-   let count=0;
-   for(const {item,name} of entries){
-    item.hidden=!name.startsWith(initial.toLowerCase())||!name.includes(query);
-    if(!item.hidden)count++;
-   }
-   section.hidden=!count;
-   $('h3 span',section).textContent=count;
-   total+=count;
+  for(const {item,name} of entries){
+   item.hidden=!name.startsWith(initial.toLowerCase())||!name.includes(query);
+   if(!item.hidden)total++;
   }
+  section.hidden=!total;
+  $('h3 span',section).textContent=total;
   $('#vendor-status').textContent=!total?'Tiada padanan. Cuba nama lain.':query||initial?`${total} nama ditemui`:'';
  }
  for(const button of letters)button.addEventListener('click',()=>{field.value='';filter(button.dataset.initial);});
