@@ -52,3 +52,5 @@
  .join-community{justify-content:center;text-align:center}
 }
 @media(max-width:530px){.directory-list ol{grid-template-columns:1fr}}
+
+@media(max-width:760px){.vendor-intro figure:before,.vendor-intro figure:after{background-image:var(--news);background-size:27.5px auto}}

@@ -23,7 +23,7 @@ body{background:linear-gradient(#f6edda88,#f6edda88),#e8dbc2 url('/assets/newspa
 .facebook-mark{display:inline-flex;align-items:center;justify-content:center;width:1.05em;height:1.05em;vertical-align:-.08em;padding:0;margin-right:.2em;border-radius:.12em;background:#0866ff;line-height:1}
 .facebook-mark svg{width:100%;height:100%;fill:#fff;display:block}
 .red-panel{background:#861f1c url('/assets/red-texture.webp') center/900px auto;box-shadow:inset 0 0 0 1px #f6e4bd}
-.closing,.home-closing,.album-banner{border:14px solid transparent;border-image:url('/assets/red-panel-frame.webp') 18 stretch;clip-path:none!important;margin-block:1rem;overflow:visible}
+.closing,.home-closing,.album-banner{border:14px solid transparent;border-image:url('/assets/red-panel-edges.webp') 18 stretch;clip-path:none!important;margin-block:1rem;overflow:visible}
 .closing:after,.home-closing:after,.album-banner:after{inset:3px;border-color:#edd6ac;opacity:.7}
 .closing:before{content:'★';position:absolute;left:12%;top:40%;font-size:1.7rem;color:#f6e6c4;text-shadow:0 0 1px #fff}
 .closing>div:first-child:after{content:'★';position:absolute;right:12%;top:40%;font-size:1.7rem;color:#f6e6c4}
@@ -47,7 +47,7 @@ body{background:linear-gradient(#f6edda88,#f6edda88),#e8dbc2 url('/assets/newspa
 .mini-postcards span+span{inset:20px 0 0 28px;transform:rotate(8deg);background:linear-gradient(35deg,#23362f,#aa8961)}
 .cross-photos{min-height:0;height:clamp(220px,25vw,430px);align-items:stretch;grid-template-rows:minmax(0,1fr)}
 .cross-photos img{min-height:0;height:100%;width:100%;object-fit:cover;object-position:50% 64%!important}
-.cross-photos img:last-child{object-position:50% 55%!important}
+.cross-photos img:last-of-type{object-position:50% 55%!important}
 .archive-image img{object-position:50% 50%}.archive-event:last-child .archive-image img{object-position:50% 43%}
 .archive-event .paper-card{justify-content:flex-start;gap:.65rem}.archive-event .paper-card .button{margin-top:auto}
 .archive-event .tag{white-space:normal;font-size:1rem}.archive-event h2{overflow-wrap:normal}
@@ -215,4 +215,20 @@ body{background:linear-gradient(#f6edda88,#f6edda88),#e8dbc2 url('/assets/newspa
 @media screen and (max-width:365px){
  .nav-row nav{font-size:14px}
  .nav-row .button{font-size:14px}
+}
+
+
+/* Small screens use the same print grain at the same scale. Each lossless
+   tile covers 1/8 of the original width and height. */
+@media(max-width:760px){
+ :root{--news:url('/assets/newspaper-paper-tile.webp'); --wine:url('/assets/red-texture-tile.webp')}
+ body{background-image:linear-gradient(#f6edda88,#f6edda88),var(--news);background-size:100% 100%,143.75px auto}
+ .page-shell{background-image:linear-gradient(90deg,#8e653917,transparent 2%,transparent 98%,#8e653917),linear-gradient(#f6edda99,#f6edda99),var(--news);background-size:100% 100%,100% 100%,137.5px auto}
+ .site-header{background-image:linear-gradient(#f6edda45,#f6edda45),var(--news);background-size:100% 100%,112.5px auto}
+ .breadcrumb{background-image:linear-gradient(#f6edda40,#f6edda40),var(--news);background-size:100% 100%,112.5px auto}
+ .paper-card{background-image:linear-gradient(#f6e9cda6,#f6e9cda6),var(--news);background-size:100% 100%,106.25px auto}
+ .hero-slide figcaption,.closing-info>strong{background-image:var(--news)}
+ .tag,.button:not(.button-outline),.coming-stamp,.navy-panel{background-image:var(--wine);background-size:95px auto}
+ .red-panel{background-image:var(--wine);background-size:112.5px auto}
+ .section-tabs a:first-child,.section-tabs button[aria-pressed=true]{background-image:var(--wine)}
 }

@@ -127,7 +127,8 @@ test('documentary photographs are not repeated across sections on the same page'
  const photoNames=new Set(['home-vendors','home-denim','home-hunt','community-2026','program-racks','program-caps','press-2024','press-2025',...Array.from({length:6},(_,i)=>`international-0${i+1}`),...Array.from({length:6},(_,i)=>`tour-0${i+1}`)]);
  for(const name of ['index','tentang','program','sorotan']){
   const html=await readFile(`dist/${name}.html`,'utf8');
-  const photos=[...html.matchAll(/<img[^>]*\bsrc="\/assets\/([^"/]+)\.webp"/g)].map(x=>x[1]).filter(x=>photoNames.has(x));
+  const scripted=html.replace(/<noscript>[\s\S]*?<\/noscript>/g,'');
+  const photos=[...scripted.matchAll(/<img[^>]*\bsrc="\/assets\/([^"/]+)\.webp"/g)].map(x=>x[1]).filter(x=>photoNames.has(x));
   assert.equal(photos.length,new Set(photos).size,`${name} repeats a photograph`);
  }
 });
@@ -170,4 +171,15 @@ test('all headers download the Vol. 09 poster and six headings are vector assets
   }
  }
  assert.equal(titles.size,6);
+});
+
+test('mobile delivery prioritises the first screen and preserves no-script photos',async()=>{
+ for(const path of routes){
+  const html=await (await request(path)).text();
+  assert.match(html,/newspaper-paper-tile\.webp" as="image" media="\(max-width:760px\)"/);
+  assert.equal(html.includes('src="/carousels.js"'),path==='/');
+  assert.doesNotMatch(html,/swapunicode-range|rel="stylesheet"/);
+  for(const [,src] of html.matchAll(/href="(\/fonts\/[^"]+-core\.woff2)"/g))assert.ok((await stat('dist'+src)).size);
+  for(const [,src] of html.matchAll(/ data-src="([^"]+)"/g))assert.ok(html.includes(` src="${src}"`));
+ }
 });

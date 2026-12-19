@@ -56,12 +56,22 @@ function book(){
     animate(target,[{opacity:0,transform:'translateY(20px) rotate(3deg) scale(.98)'},{opacity:1,transform:'rotate(var(--turn))'}],410,Math.min(order++*46,250))
    })
  });
+ const thumbnails=new IntersectionObserver(entries=>{
+   for(const entry of entries){
+     if(!entry.isIntersecting)continue;
+     const image=entry.target;
+     image.src=image.dataset.thumb;
+     thumbnails.unobserve(image);
+   }
+ },{rootMargin:'280px 0px'});
  function append(){
    const initial=shown;
    for(;shown<Math.min(initial+10,list.length);shown++){
      const i=shown,x=list[i],card=el('button',null,'print');
      if([1,3,7].includes(i%10)&&!x.duration)card.classList.add('tape');
-     const image=el('img');image.alt='';image.loading=i<4?'eager':'lazy';image.decoding='async';image.src=x.thumb;
+     const image=el('img');image.alt='';image.decoding='async';
+     if(i<2)image.src=x.thumb;
+     else{image.dataset.thumb=x.thumb;thumbnails.observe(image)}
      image.style.setProperty('--y',x.y+'%');
      const caption=el('span',null,'print-note');
      caption.append(el('span',x.title),el('b','No. '+String(x.number).padStart(3,'0')));
@@ -91,7 +101,7 @@ function book(){
    const videos=list.filter(x=>x.duration).length;
    const counts=[list.length>videos?(list.length-videos)+' foto':'',videos?videos+' video':''].filter(Boolean);
    $('totals').textContent=(event==='antarabangsa'?labels[event]+' · ':'')+counts.join(' · ');
-   observer.disconnect();$('prints').replaceChildren();shown=0;append();
+   thumbnails.disconnect();observer.disconnect();$('prints').replaceChildren();shown=0;append();
    if(turn)animate($('prints'),[{opacity:.4,transform:'perspective(1500px) rotateY(-8deg) translateX(18px)'},{opacity:1,transform:'none'}],430)
  }
  tabs.forEach(t=>t.onclick=()=>{

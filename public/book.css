@@ -1,4 +1,4 @@
-@font-face{font-family:Caveat;src:url(/fonts/Caveat.ttf) format("truetype");font-weight:400 700;font-display:swap}
+@font-face{font-family:Caveat;src:url(/fonts/Caveat.ttf) format("truetype");font-weight:400 700;font-display:swap;}
 [hidden]{display:none!important}
 #buku{--hand:Caveat,cursive;--rule:#90663880;--sheet:url(/assets/newspaper-paper.webp);font-size:clamp(16px,1.25vw,22px);margin-top:1em}
 #buku{scroll-margin-top:-.6rem}
@@ -90,3 +90,14 @@ body:has(#viewer[open]){overflow:hidden}
  .print:has(.print-note) .print-note{display:flex;flex-direction:column}
  .print-note span{overflow-wrap:normal}
 }
+
+@media(max-width:760px){
+ #buku{--sheet:var(--news)}
+ .print{background-size:100% 100%,81.25px auto}
+ .book-tabs button:before{background-size:100% 100%,53.75px auto}
+ .print.tape:before{background-size:100% 100%,47.5px auto}
+ .book-tabs button[aria-pressed=true]:before{background-size:100% 100%,63.75px auto}
+ #viewer{background-image:var(--news);background-size:106.25px auto}
+}
+/* Reserve the album while its script starts, so the footer stays below it. */
+@media (scripting:enabled){#prints:empty{min-height:100vh}}
