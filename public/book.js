@@ -60,10 +60,11 @@ function book(){
    for(const entry of entries){
      if(!entry.isIntersecting)continue;
      const image=entry.target;
+     if(entry.boundingClientRect.top>=innerHeight)image.fetchPriority='low';
      image.src=image.dataset.thumb;
      thumbnails.unobserve(image);
    }
- },{rootMargin:'280px 0px'});
+ },{rootMargin:'140px 0px'});
  function append(){
    const initial=shown;
    for(;shown<Math.min(initial+10,list.length);shown++){

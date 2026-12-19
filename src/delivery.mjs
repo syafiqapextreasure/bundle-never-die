@@ -26,8 +26,10 @@ export function paint(path,content){
  if(['/komuniti','/sorotan','/galeri'].includes(path))fonts.push('roboto-serif-condensed-0');
  if(path==='/tentang')fonts.push('libre-baskerville-italic-400-latin');
  const preloads=fonts.map(name=>`<link rel="preload" as="font" href="/fonts/${name}-core.woff2" type="font/woff2" crossorigin>`).join('');
- const hero=content.match(/<img [^>]*?src="(\/assets\/[^"]+\.webp)"[^>]*?fetchpriority="high"[^>]*>/);
+ const hero=content.match(/<img [^>]*?src="(\/(?:assets|kenangan)\/[^"]+\.(?:webp|jpg))"[^>]*?fetchpriority="high"[^>]*>/);
  const responsive=hero?.[0].match(/srcset="[^"]+" sizes="[^"]+"/)?.[0]||'';
  const photo=hero?`<link rel="preload" as="image" href="${hero[1]}" ${responsive.replace('srcset=', 'imagesrcset=').replace(' sizes=', ' imagesizes=')} fetchpriority="high">`:'';
- return `<link rel="preload" href="/assets/newspaper-paper-tile.webp" as="image" media="(max-width:760px)" fetchpriority="high"><link rel="preload" href="/assets/newspaper-paper.webp" as="image" media="(width > 760px)" fetchpriority="high">${preloads}${photo}<style>${css.join('\n')}</style><noscript><style>img[data-src]{display:none!important}</style></noscript>`;
+ const masthead='<link rel="preload" href="/assets/brand-masthead.svg" as="image" fetchpriority="high">';
+ const paper='<link rel="preload" href="/assets/newspaper-paper-tile.webp" as="image" media="(max-width:760px)" fetchpriority="high"><link rel="preload" href="/assets/newspaper-paper.webp" as="image" media="(width > 760px)" fetchpriority="high">';
+ return `${photo}${masthead}${paper}${preloads}<style>${css.join('\n')}</style><noscript><style>img[data-src]{display:none!important}</style></noscript>`;
 }

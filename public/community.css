@@ -13,6 +13,8 @@
 .directory-head a{font:500 max(16px,.82rem) var(--label);color:var(--red);text-transform:uppercase;text-decoration:underline;text-underline-offset:.2em}
 .directory-head a span{font-size:1.2em}
 #vendor-tools{margin:.9rem 0}
+/* Keep space for the search controls until their handlers are ready. */
+@media(scripting:enabled){.community-page #vendor-tools[hidden]{display:block!important;visibility:hidden}}
 .vendor-search{display:flex;gap:.75rem;align-items:center}
 .vendor-search label,.vendor-search button,.initials button{font:500 max(16px,.84rem) var(--label);text-transform:uppercase}
 .vendor-search input{flex:1;min-width:0;border:1px solid var(--line);padding:.5rem .7rem;background:#fff8e8;color:var(--ink);font: max(17px,.85rem)/1.4 var(--body);min-height:44px}

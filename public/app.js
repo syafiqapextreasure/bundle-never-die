@@ -1,8 +1,9 @@
 const $=(s,p=document)=>p.querySelector(s);
 const $$=(s,p=document)=>[...p.querySelectorAll(s)];
-function loadPhoto(img){
+function loadPhoto(img,offscreen=false){
  if(!img.dataset.src)return;
  img.loading='eager';
+ if(offscreen)img.fetchPriority='low';
  if(img.dataset.srcset)img.srcset=img.dataset.srcset;
  img.src=img.dataset.src;
  img.removeAttribute('data-src');
@@ -11,13 +12,13 @@ function loadPhoto(img){
 const pending=$$('img[data-src]');
 if(pending.length && 'IntersectionObserver' in window && !document.documentElement.dataset.capture){
  const nearby=new IntersectionObserver(entries=>{
-  for(const {target,isIntersecting} of entries)if(isIntersecting){
-   loadPhoto(target);nearby.unobserve(target);
+  for(const {target,isIntersecting,boundingClientRect} of entries)if(isIntersecting){
+   loadPhoto(target,boundingClientRect.top>=innerHeight);nearby.unobserve(target);
   }
  },{rootMargin:'380px 0px'});
  pending.forEach(img=>nearby.observe(img));
- addEventListener('beforeprint',()=>pending.forEach(loadPhoto));
-}else pending.forEach(loadPhoto);
+ addEventListener('beforeprint',()=>pending.forEach(img=>loadPhoto(img)));
+}else pending.forEach(img=>loadPhoto(img));
 const menu=$('.menu-toggle'),nav=$('#main-nav');
 function closeMenu(){nav?.classList.remove('is-open');menu?.setAttribute('aria-expanded','false');}
 menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('is-open',open);});

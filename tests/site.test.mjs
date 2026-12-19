@@ -60,6 +60,7 @@ test('GA4 is installed once on every production HTML page, including 404, and ab
   assert.equal((html.match(/<script async src="https:\/\/www.googletagmanager.com\/gtag\/js\?id=G-ZWP1RDB3S9"/g)||[]).length,1);
   assert.equal((html.match(/gtag\('config', 'G-ZWP1RDB3S9'\)/g)||[]).length,1);
   assert.match(html,/<head><!-- Google tag/);
+  assert.ok(html.indexOf("gtag('config'")<html.indexOf('googletagmanager.com'));
  }
  for(const origin of ['http://127.0.0.1:4173','https://preview.workers.dev']){
   const html=await (await worker.fetch(new Request(origin+'/'),{...env,SITE_URL:'https://www.bundleneverdie.com'})).text();
@@ -178,6 +179,7 @@ test('mobile delivery prioritises the first screen and preserves no-script photo
   const html=await (await request(path)).text();
   assert.match(html,/newspaper-paper-tile\.webp" as="image" media="\(max-width:760px\)"/);
   assert.equal(html.includes('src="/carousels.js"'),path==='/');
+  if(path==='/komuniti')assert.match(html,/rel="preload" as="image" href="\/kenangan\/p125.jpg"/);
   assert.doesNotMatch(html,/swapunicode-range|rel="stylesheet"/);
   for(const [,src] of html.matchAll(/href="(\/fonts\/[^"]+-core\.woff2)"/g))assert.ok((await stat('dist'+src)).size);
   for(const [,src] of html.matchAll(/ data-src="([^"]+)"/g))assert.ok(html.includes(` src="${src}"`));
