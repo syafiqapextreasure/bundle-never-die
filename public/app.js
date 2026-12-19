@@ -4,7 +4,7 @@ const $$=(s,p=document)=>[...p.querySelectorAll(s)];
 const menu=$('.menu-toggle'),nav=$('#main-nav');
 function closeMenu(){nav?.classList.remove('is-open');menu?.setAttribute('aria-expanded','false');}
 menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('is-open',open);});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav?.classList.contains('is-open')){closeMenu();menu.focus();}});
 document.addEventListener('click',e=>{if(!e.target.closest('.nav-row'))closeMenu();});
 for(const dialog of $$('dialog')){
  $('.close-dialog',dialog)?.addEventListener('click',()=>dialog.close());
@@ -33,6 +33,22 @@ if(tools){
  tools.hidden=false;
  filter();
 }
+// Count intent only. Never send link text, vendor queries, identities or outbound URLs.
+const festivalActions=new Map([
+ ['/downloads/bundle-neverdie-vol-09-2027.pdf','poster_click'],
+ ['/downloads/bundle-neverdie-2027.ics','calendar_click'],
+ ['/downloads/vendor-2026.txt','directory_download_click'],
+ ['https://www.google.com/maps/search/?api=1&query=Kompleks+Sukan+KHTP+Kulim+Kedah','directions_click'],
+ ['https://www.facebook.com/groups/296109614676375/','community_group_click'],
+ ['https://www.facebook.com/profile.php?id=100063553256783','festival_page_click']
+]);
+document.addEventListener('click',e=>{
+ const link=e.target.closest('a[href]');
+ const action=link&&festivalActions.get(link.getAttribute('href'));
+ if(action&&!e.defaultPrevented&&typeof window.gtag==='function'){
+  window.gtag('event',action);
+ }
+});
 const motion=matchMedia('(prefers-reduced-motion: reduce)');let scheduled=false;
 function parallax(){scheduled=false;for(const el of $$('.parallax-image')){const rect=el.parentElement.getBoundingClientRect();const offset=motion.matches?0:Math.max(-14,Math.min(14,(innerHeight/2-rect.top-rect.height/2)*.035));el.style.setProperty('--parallax',`${offset}px`);}}
 addEventListener('scroll',()=>{if(!scheduled&&!motion.matches){scheduled=true;requestAnimationFrame(parallax);}},{passive:true});

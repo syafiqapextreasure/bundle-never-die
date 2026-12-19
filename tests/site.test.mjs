@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {runInNewContext} from 'node:vm';
 import assert from 'node:assert/strict';
 import {readFile,stat,mkdtemp,mkdir,writeFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
@@ -9,6 +10,48 @@ import {routes} from '../src/data.mjs';
 import {albums,vendors} from '../src/data.mjs';
 const env={ASSETS:{async fetch(request){const url=new URL(request.url);const file='dist/'+(url.pathname==='/'?'index.html':url.pathname.slice(1)+(url.pathname.includes('.')?'':'.html'));try{return new Response(request.method==='HEAD'?null:await readFile(file),{headers:{'content-type':file.endsWith('.html')?'text/html':'application/octet-stream'}});}catch{return new Response(await readFile('dist/404.html'),{status:404,headers:{'content-type':'text/html'}});}}}};
 const request=(path,options={})=>worker.fetch(new Request('https://festival.example'+path,options),env);
+
+test('directory file is downloadable with a canonical signal to Komuniti',async()=>{
+ const res=await request('/downloads/vendor-2026.txt');
+ assert.equal(res.headers.get('Link'),'<https://festival.example/komuniti>; rel="canonical"');
+ assert.match(await res.text(),/Cikgu Nasir/);
+});
+
+test('responsive slides, declared image sizes and verified venue address',async()=>{
+ for(const path of routes){
+  const html=await (await request(path)).text();
+  assert.match(html,/rel="preload" href="\/assets\/newspaper-paper.webp" as="image"/);
+  for(const [tag] of html.matchAll(/<img [^>]+>/g)){
+   assert.match(tag,/width="\d+"/);
+   assert.match(tag,/height="\d+"/);
+   assert.match(tag,/alt="/);
+  }
+  if(path==='/')assert.equal((html.match(/<figure class="hero-slide"[^>]*><img [^>]*srcset=[^>]*loading="eager"/g)||[]).length,3);
+  if(path==='/program'){
+   assert.match(html,/19, Jalan Hi-tech 1, Kulim Hi-tech Park, 09000 Kulim/);
+   assert.match(html,/"postalCode":"09000"/);
+   assert.match(html,/href="\/downloads\/bundle-neverdie-2027.ics"\s+download/);
+  }
+ }
+});
+
+test('festival actions emit only allowlisted event names and never send search text',async()=>{
+ const actions=[],handlers=[];
+ const document={querySelector:()=>null,querySelectorAll:()=>[],addEventListener(type,fn){if(type==='click')handlers.push(fn)}};
+ const window={gtag:(...args)=>actions.push(args)};
+ runInNewContext((await readFile('dist/app.js','utf8')).replace("import './carousels.js';",''),{
+  window,document,matchMedia:()=>({matches:true,addEventListener(){}}),addEventListener(){}
+ });
+ const links=new Set();
+ for(const path of routes){
+  for(const [,href] of (await (await request(path)).text()).matchAll(/<a [^>]*href="([^"]+)"/g))links.add(href.replaceAll('&amp;','&'));
+ }
+ for(const href of links){
+  const target={closest:()=>({getAttribute:()=>href,textContent:'sample private search'})};
+  for(const fn of handlers)fn({target});
+ }
+ assert.deepEqual(actions.sort(),['calendar_click','community_group_click','directions_click','directory_download_click','festival_page_click','poster_click'].map(x=>['event',x]));
+});
 
 test('GA4 is installed once on every production HTML page, including 404, and absent from previews',async()=>{
  for(const route of [...routes,'/missing']){

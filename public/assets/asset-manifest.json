@@ -3,25 +3,25 @@
     "src": "/assets/home-vendors.webp",
     "width": 1280,
     "height": 853,
-    "bytes": 750606,
+    "bytes": 158632,
     "variants": [
       {
         "src": "/assets/home-vendors-480.webp",
         "width": 480,
         "height": 320,
-        "bytes": 170254
+        "bytes": 44342
       },
       {
         "src": "/assets/home-vendors-960.webp",
         "width": 960,
         "height": 640,
-        "bytes": 541098
+        "bytes": 112960
       },
       {
         "src": "/assets/home-vendors.webp",
         "width": 1280,
         "height": 853,
-        "bytes": 750606
+        "bytes": 158632
       }
     ],
     "source": "codex-clipboard-39e85077-7604-487c-9119-82e6e7ea2e2b.png",
@@ -34,25 +34,25 @@
     "src": "/assets/home-denim.webp",
     "width": 1280,
     "height": 853,
-    "bytes": 839310,
+    "bytes": 178720,
     "variants": [
       {
         "src": "/assets/home-denim-480.webp",
         "width": 480,
         "height": 320,
-        "bytes": 185956
+        "bytes": 47818
       },
       {
         "src": "/assets/home-denim-960.webp",
         "width": 960,
         "height": 640,
-        "bytes": 596560
+        "bytes": 127074
       },
       {
         "src": "/assets/home-denim.webp",
         "width": 1280,
         "height": 853,
-        "bytes": 839310
+        "bytes": 178720
       }
     ],
     "source": "codex-clipboard-e08e4e81-ec30-477b-b6ce-9bef9807f6ff.png",
@@ -65,19 +65,19 @@
     "src": "/assets/home-hunt.webp",
     "width": 853,
     "height": 1280,
-    "bytes": 679208,
+    "bytes": 114380,
     "variants": [
       {
         "src": "/assets/home-hunt-480.webp",
         "width": 480,
         "height": 720,
-        "bytes": 307112
+        "bytes": 56034
       },
       {
         "src": "/assets/home-hunt.webp",
         "width": 853,
         "height": 1280,
-        "bytes": 679208
+        "bytes": 114380
       }
     ],
     "source": "codex-clipboard-8cec893b-c5a9-4e17-b096-a295fe013d45.png",
@@ -90,25 +90,25 @@
     "src": "/assets/community-2026.webp",
     "width": 1280,
     "height": 853,
-    "bytes": 902320,
+    "bytes": 209086,
     "variants": [
       {
         "src": "/assets/community-2026-480.webp",
         "width": 480,
         "height": 320,
-        "bytes": 188620
+        "bytes": 52776
       },
       {
         "src": "/assets/community-2026-960.webp",
         "width": 960,
         "height": 640,
-        "bytes": 598420
+        "bytes": 147532
       },
       {
         "src": "/assets/community-2026.webp",
         "width": 1280,
         "height": 853,
-        "bytes": 902320
+        "bytes": 209086
       }
     ],
     "source": "codex-clipboard-4f8d91d7-3831-49ca-9096-a5b80d91d44c.png",
@@ -121,25 +121,25 @@
     "src": "/assets/program-racks.webp",
     "width": 1280,
     "height": 853,
-    "bytes": 706876,
+    "bytes": 139638,
     "variants": [
       {
         "src": "/assets/program-racks-480.webp",
         "width": 480,
         "height": 320,
-        "bytes": 165168
+        "bytes": 40602
       },
       {
         "src": "/assets/program-racks-960.webp",
         "width": 960,
         "height": 640,
-        "bytes": 500802
+        "bytes": 99302
       },
       {
         "src": "/assets/program-racks.webp",
         "width": 1280,
         "height": 853,
-        "bytes": 706876
+        "bytes": 139638
       }
     ],
     "source": "codex-clipboard-0ff82c37-4e4d-4027-9e13-bd433660c95e.png",
@@ -152,25 +152,25 @@
     "src": "/assets/program-caps.webp",
     "width": 1280,
     "height": 853,
-    "bytes": 867000,
+    "bytes": 195976,
     "variants": [
       {
         "src": "/assets/program-caps-480.webp",
         "width": 480,
         "height": 320,
-        "bytes": 184772
+        "bytes": 51918
       },
       {
         "src": "/assets/program-caps-960.webp",
         "width": 960,
         "height": 640,
-        "bytes": 586972
+        "bytes": 137634
       },
       {
         "src": "/assets/program-caps.webp",
         "width": 1280,
         "height": 853,
-        "bytes": 867000
+        "bytes": 195976
       }
     ],
     "source": "codex-clipboard-8840829e-83d6-41f2-9a5c-71d2c807dbec.png",
@@ -183,19 +183,19 @@
     "src": "/assets/international-01.webp",
     "width": 720,
     "height": 960,
-    "bytes": 470018,
+    "bytes": 107848,
     "variants": [
       {
         "src": "/assets/international-01-480.webp",
         "width": 480,
         "height": 640,
-        "bytes": 284444
+        "bytes": 65486
       },
       {
         "src": "/assets/international-01.webp",
         "width": 720,
         "height": 960,
-        "bytes": 470018
+        "bytes": 107848
       }
     ],
     "source": "codex-clipboard-cecff7cb-aba7-4d7d-ab71-fbf63bb243aa.png",
@@ -208,19 +208,19 @@
     "src": "/assets/international-02.webp",
     "width": 720,
     "height": 960,
-    "bytes": 562218,
+    "bytes": 119130,
     "variants": [
       {
         "src": "/assets/international-02-480.webp",
         "width": 480,
         "height": 640,
-        "bytes": 326090
+        "bytes": 74416
       },
       {
         "src": "/assets/international-02.webp",
         "width": 720,
         "height": 960,
-        "bytes": 562218
+        "bytes": 119130
       }
     ],
     "source": "codex-clipboard-11eda64b-0ca6-43f7-b149-7eef075d4bc0.png",
@@ -233,19 +233,19 @@
     "src": "/assets/international-03.webp",
     "width": 720,
     "height": 960,
-    "bytes": 534604,
+    "bytes": 130224,
     "variants": [
       {
         "src": "/assets/international-03-480.webp",
         "width": 480,
         "height": 640,
-        "bytes": 317926
+        "bytes": 79192
       },
       {
         "src": "/assets/international-03.webp",
         "width": 720,
         "height": 960,
-        "bytes": 534604
+        "bytes": 130224
       }
     ],
     "source": "codex-clipboard-9520e2f8-eb20-4544-ab86-4ae974533af6.png",
@@ -258,19 +258,19 @@
     "src": "/assets/international-04.webp",
     "width": 720,
     "height": 960,
-    "bytes": 471360,
+    "bytes": 120020,
     "variants": [
       {
         "src": "/assets/international-04-480.webp",
         "width": 480,
         "height": 640,
-        "bytes": 277672
+        "bytes": 74202
       },
       {
         "src": "/assets/international-04.webp",
         "width": 720,
         "height": 960,
-        "bytes": 471360
+        "bytes": 120020
       }
     ],
     "source": "codex-clipboard-173fabdf-ec40-4551-9fa4-18e7f6722e5f.png",
@@ -283,19 +283,19 @@
     "src": "/assets/international-05.webp",
     "width": 720,
     "height": 956,
-    "bytes": 496318,
+    "bytes": 113408,
     "variants": [
       {
         "src": "/assets/international-05-480.webp",
         "width": 480,
         "height": 637,
-        "bytes": 289106
+        "bytes": 74002
       },
       {
         "src": "/assets/international-05.webp",
         "width": 720,
         "height": 956,
-        "bytes": 496318
+        "bytes": 113408
       }
     ],
     "source": "codex-clipboard-ce1c80b7-98ca-4707-b97c-9b1c76c6d69c.png",
@@ -308,19 +308,19 @@
     "src": "/assets/international-06.webp",
     "width": 720,
     "height": 540,
-    "bytes": 286228,
+    "bytes": 71896,
     "variants": [
       {
         "src": "/assets/international-06-480.webp",
         "width": 480,
         "height": 360,
-        "bytes": 165674
+        "bytes": 44792
       },
       {
         "src": "/assets/international-06.webp",
         "width": 720,
         "height": 540,
-        "bytes": 286228
+        "bytes": 71896
       }
     ],
     "source": "codex-clipboard-8b52a480-e8c4-4d3a-bb27-d1e1dd938532.png",
@@ -408,19 +408,19 @@
     "src": "/assets/tour-04.webp",
     "width": 720,
     "height": 960,
-    "bytes": 665168,
+    "bytes": 196304,
     "variants": [
       {
         "src": "/assets/tour-04-480.webp",
         "width": 480,
         "height": 640,
-        "bytes": 359790
+        "bytes": 106882
       },
       {
         "src": "/assets/tour-04.webp",
         "width": 720,
         "height": 960,
-        "bytes": 665168
+        "bytes": 196304
       }
     ],
     "source": "codex-clipboard-da7485e1-a574-42a3-81ba-1b04a17892a9.png",
@@ -470,19 +470,19 @@
     "src": "/assets/tour-06.webp",
     "width": 960,
     "height": 1280,
-    "bytes": 747656,
+    "bytes": 153514,
     "variants": [
       {
         "src": "/assets/tour-06-480.webp",
         "width": 480,
         "height": 640,
-        "bytes": 286236
+        "bytes": 63152
       },
       {
         "src": "/assets/tour-06.webp",
         "width": 960,
         "height": 1280,
-        "bytes": 747656
+        "bytes": 153514
       }
     ],
     "source": "codex-clipboard-60284264-f77f-45f5-8407-c2ebf09d38f4.png",
@@ -525,19 +525,19 @@
     "src": "/assets/press-2024.webp",
     "width": 534,
     "height": 242,
-    "bytes": 156214,
+    "bytes": 42778,
     "variants": [
       {
         "src": "/assets/press-2024-480.webp",
         "width": 480,
         "height": 218,
-        "bytes": 138918
+        "bytes": 37654
       },
       {
         "src": "/assets/press-2024.webp",
         "width": 534,
         "height": 242,
-        "bytes": 156214
+        "bytes": 42778
       }
     ],
     "source": "codex-clipboard-cb0682c0-7f75-40a2-8dca-35c25cdf4a59.png",
@@ -555,19 +555,19 @@
     "src": "/assets/press-2025.webp",
     "width": 575,
     "height": 324,
-    "bytes": 255530,
+    "bytes": 72946,
     "variants": [
       {
         "src": "/assets/press-2025-480.webp",
         "width": 480,
         "height": 270,
-        "bytes": 194830
+        "bytes": 56316
       },
       {
         "src": "/assets/press-2025.webp",
         "width": 575,
         "height": 324,
-        "bytes": 255530
+        "bytes": 72946
       }
     ],
     "source": "codex-clipboard-727bd9ca-0b93-42cc-91dc-5f968795a392.png",
@@ -746,13 +746,13 @@
     "src": "/assets/red-texture.webp",
     "width": 1536,
     "height": 1024,
-    "bytes": 1570446,
+    "bytes": 138782,
     "variants": [
       {
         "src": "/assets/red-texture.webp",
         "width": 1536,
         "height": 1024,
-        "bytes": 1570446
+        "bytes": 138782
       }
     ],
     "source": "exec-b1896fa3-f9b5-41d4-b357-a9ca0165cc64.png",
@@ -1335,6 +1335,7 @@
     "height": 1024,
     "source": "exec-b52573fe-f843-4e40-9436-f038067ae001.png",
     "variants": [],
-    "notes": "High-resolution blank antique paper, built-in ImageGen; no documentary photography altered."
+    "notes": "High-resolution blank antique paper, built-in ImageGen; no documentary photography altered.",
+    "bytes": 225502
   }
 }

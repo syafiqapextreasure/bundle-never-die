@@ -31,6 +31,12 @@ export default {
    url.pathname = normalized; return Response.redirect(url.toString(),301);
   }
   const asset = await env.ASSETS.fetch(request);
+  // The download duplicates the directory. Prefer the searchable HTML page in search.
+  if (url.pathname === '/downloads/vendor-2026.txt' && asset.ok) {
+   const headers = new Headers(asset.headers);
+   headers.set('Link', `<${origin}/komuniti>; rel="canonical"`);
+   return new Response(asset.body,{status:asset.status,headers});
+  }
   if (!(asset.headers.get('content-type') || '').includes('text/html')) return asset;
   // Inject only on the public domain so local previews and QA do not send GA events.
   const body = request.method==='HEAD' ? null : (await asset.text())
