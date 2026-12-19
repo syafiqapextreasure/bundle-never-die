@@ -27,9 +27,12 @@ try {
  }
  assert.equal((await fetch(origin+'/tentang.html',{redirect:'manual'})).status,301);
  assert.equal((await fetch(origin+'/not-a-page')).status,404);
- for(const asset of ['/refinements.css','/assets/newspaper-paper.webp'])assert.equal((await fetch(origin+asset)).status,200,asset);
+ for(const asset of ['/refinements.css','/assets/newspaper-paper.webp','/community.css','/assets/title-about.svg','/downloads/vendor-2026.txt'])assert.equal((await fetch(origin+asset)).status,200,asset);
+ const poster=await fetch(origin+'/downloads/bundle-neverdie-vol-09-2027.pdf');
+ assert.equal(poster.status,200);
+ assert.match(poster.headers.get('content-type'),/^application\/pdf/);
  assert.match(await (await fetch(origin+'/sitemap.xml')).text(),/<loc>http:\/\/127.0.0.1:8788\/galeri<\/loc>/);
- console.log('Cloudflare runtime startup, five pages, assets, redirects, canonical URLs, sitemap and 404 passed.');
+ console.log('Cloudflare runtime startup, six pages, assets, redirects, canonical URLs, sitemap and 404 passed.');
 } finally {
  child.kill('SIGTERM');
 }

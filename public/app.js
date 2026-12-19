@@ -10,9 +10,34 @@ for(const dialog of $$('dialog')){
  $('.close-dialog',dialog)?.addEventListener('click',()=>dialog.close());
  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
 }
-const vendors=$('#vendor-dialog');
-$('[data-vendors]')?.addEventListener('click',()=>vendors.showModal());
-$('#vendor-search')?.addEventListener('input',e=>{const term=e.target.value.trim().toLocaleLowerCase('ms');let count=0;for(const item of $$('.vendor-full li')){item.hidden=!item.textContent.toLocaleLowerCase('ms').includes(term);if(!item.hidden)count++;}$('#vendor-empty').hidden=count>0;});
+const tools=$('#vendor-tools');
+if(tools){
+ const field=$('#vendor-search'), letters=$$('[data-initial]',tools);
+ const sections=$$('.directory-list').map(section=>({
+  section, entries:$$('li',section).map(item=>({item,name:$('b',item).textContent.toLowerCase()}))
+ }));
+ function filter(initial=''){
+  const query=field.value.trim().toLowerCase();
+  let total=0;
+  for(const button of letters)button.setAttribute('aria-pressed',String(button.dataset.initial===initial));
+  for(const {section,entries} of sections){
+   let count=0;
+   for(const {item,name} of entries){
+    item.hidden=!name.startsWith(initial.toLowerCase())||!name.includes(query);
+    if(!item.hidden)count++;
+   }
+   section.hidden=!count;
+   $('h3 span',section).textContent=count;
+   total+=count;
+  }
+  $('#vendor-status').textContent=!total?'Tiada padanan. Cuba nama lain.':query||initial?`${total} nama ditemui`:'';
+ }
+ for(const button of letters)button.addEventListener('click',()=>{field.value='';filter(button.dataset.initial);});
+ field.addEventListener('input',()=>filter());
+ $('#vendor-reset').addEventListener('click',()=>{field.value='';filter();field.focus();});
+ tools.hidden=false;
+ filter();
+}
 const motion=matchMedia('(prefers-reduced-motion: reduce)');let scheduled=false;
 function parallax(){scheduled=false;for(const el of $$('.parallax-image')){const rect=el.parentElement.getBoundingClientRect();const offset=motion.matches?0:Math.max(-14,Math.min(14,(innerHeight/2-rect.top-rect.height/2)*.035));el.style.setProperty('--parallax',`${offset}px`);}}
 addEventListener('scroll',()=>{if(!scheduled&&!motion.matches){scheduled=true;requestAnimationFrame(parallax);}},{passive:true});

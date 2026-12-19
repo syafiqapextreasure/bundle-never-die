@@ -202,3 +202,17 @@ body{background:linear-gradient(#f6edda88,#f6edda88),#e8dbc2 url('/assets/newspa
 
 .purpose-grid article:last-child{border:1px solid #ac8b5c60;border-top:3px solid var(--red)}
 
+
+/* Keep the menu and poster download on one line above the masthead. */
+@media screen and (max-width:850px){
+ .nav-row{flex-wrap:wrap;gap:.4rem;padding:.5rem 0}
+ .nav-row .menu-toggle{display:flex;align-items:center;gap:.35rem;min-height:44px;padding:0;font-size:17px}
+ .nav-row .button{width:auto;font-size:15px;padding:.35rem .6rem;gap:.35em;min-height:44px}
+ .nav-row nav{display:none;order:3;width:100%;justify-content:space-between;gap:.35rem;flex-wrap:wrap;font-size:16px;padding:.25rem 0;border-block:1px solid var(--line)}
+ .nav-row nav.is-open{display:flex}
+ .nav-row nav a{display:grid;align-items:center;min-height:44px}
+}
+@media screen and (max-width:365px){
+ .nav-row nav{font-size:14px}
+ .nav-row .button{font-size:14px}
+}

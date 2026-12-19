@@ -7,7 +7,12 @@ export const event = {
   map: 'https://www.google.com/maps/search/?api=1&query=Kompleks+Sukan+KHTP+Kulim+Kedah'
 };
 export { routes } from './routes.mjs';
+const vendorList = file => readFileSync(new URL('../content/'+file, import.meta.url),'utf8')
+  .trim().split(/\r?\n/).map(name=>name.trim()).filter(Boolean).sort((a,b)=>a.localeCompare(b,'ms'));
+export const vendors = vendorList('vendors.txt');
+export const additionalVendors = vendorList('vendors-tambahan.txt');
 export const meta = {
+ '/komuniti': ['Komuniti Vendor 2026 · Bundle Neverdie Festival Kulim', 'Cari nama peniaga bundle dan vintage di Bundle Neverdie Festival Kulim 2026 mengikut abjad atau muat turun senarai vendor.'],
  '/': ['Bundle Neverdie Festival 2027 · Vol. 09 · Kulim, Kedah', 'Bundle Neverdie Festival Vol. 09 kembali pada 1 & 2 Mei 2027 di Kompleks Sukan KHTP, Kulim, Kedah. Pertemuan komuniti bundle, vintage dan brotherhood.'],
  '/tentang': ['Tentang Komuniti & Brotherhood · Bundle Neverdie Festival', 'Kenali komuniti Bundle Neverdie: ruang untuk peniaga bundle dan vintage, usaha bersama brotherhood dan persahabatan merentas sempadan.'],
  '/program': ['Program 2027 · 1–2 Mei · Bundle Neverdie Festival Kulim', 'Program Bundle Neverdie Festival Vol. 09 pada 1 & 2 Mei 2027 di Kulim, Kedah. Jualan bundle dan vintage, ruang peniaga serta pertemuan komuniti.'],

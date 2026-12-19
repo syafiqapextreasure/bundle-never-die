@@ -1,6 +1,6 @@
 import { heroCarousel } from './carousels.mjs';
 import { readFileSync } from 'node:fs';
-import { event, albums, faq } from './data.mjs';
+import { event, albums, faq, vendors, additionalVendors } from './data.mjs';
 export const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const base='public/assets/';
 const manifest=JSON.parse(readFileSync(base+'asset-manifest.json','utf8'));
@@ -14,13 +14,13 @@ export function img(name,alt,cls='',priority=false){
 export const icon=name=>`<img class="icon icon-${name}" src="/assets/icon-${name}.webp" alt="" aria-hidden="true">`;
 const arrow='<span aria-hidden="true" class="arrow">↗</span>';
 export const button=(label,href,outline=false,extra='')=>`<a class="button${outline?' button-outline':''}" href="${esc(href)}" ${href.startsWith('http')?'target="_blank" rel="noopener noreferrer"':''} ${extra}>${label}<span aria-hidden="true" class="arrow">→</span></a>`;
-const titleArt=(level,name,text,cls='')=>`<h${level} class="art-heading ${cls}"><span class="sr-only">${text}</span>${img(name,'','display-lettering')}</h${level}>`;
+const titleArt=(level,name,text,cls='')=>`<h${level} class="art-heading ${cls}"><span class="sr-only">${text}</span><img src="/assets/${name}.svg" class="display-lettering" alt="" decoding="async"></h${level}>`;
 const heading=(s,id='')=>`<h2 class="section-title"${id?` id="${id}"`:''}>${s}</h2>`;
 const breadcrumb=label=>`<div class="breadcrumb"><a href="/">Utama</a><span aria-hidden="true">/</span><span>${label}</span></div>`;
 export function header(page){
- const links=[['/','Utama'],['/tentang','Tentang'],['/program','Program'],['/sorotan','Sorotan']];
+ const links=[['/','Utama'],['/tentang','Tentang'],['/program','Program'],['/sorotan','Sorotan'],['/komuniti','Komuniti']];
  return `<a class="skip-link" href="#main">Terus ke kandungan</a><header class="site-header ${page==='/'?'home-header':''}">
- <div class="nav-row"><button class="menu-toggle" aria-expanded="false" aria-controls="main-nav"><span aria-hidden="true">☰</span> Menu</button><nav id="main-nav" aria-label="Navigasi utama">${links.map(([p,l])=>`<a href="${p}"${page===p?' aria-current="page"':''}>${l}</a>`).join('')}</nav>${button('Ikuti kemas kini',event.page,false,'class-extra="updates"')}</div>
+ <div class="nav-row"><button class="menu-toggle" aria-expanded="false" aria-controls="main-nav"><span aria-hidden="true">☰</span> Menu</button><nav id="main-nav" aria-label="Navigasi utama">${links.map(([p,l])=>`<a href="${p}"${page===p?' aria-current="page"':''}>${l}</a>`).join('')}</nav>${button('Muat turun poster (PDF)','/downloads/bundle-neverdie-vol-09-2027.pdf',false,'download type="application/pdf"')}</div>
  <div class="masthead"><a class="brand" href="/" aria-label="Bundle Neverdie Festival — halaman utama">${img('brand-masthead','Bundle Neverdie Festival','wordmark',true)}</a><p class="brand-subtitle">Kulim Bundle Vintage Neverdie</p>${page==='/'?'<span class="edition-stamp">VOL. 09</span>':''}</div>
  ${page==='/'?`<div class="category-line">BUNDLE & VINTAGE <i>│</i> HUB KOMUNITI <i>│</i> GAYA HIDUP</div>`:''}
  <div class="event-strip ${page==='/'?'hero-event-strip':''}">${page==='/'?img('logo-skull','Artwork Bundle Neverdie Festival','skull-logo',true):'<span class="edition-label">VOL. 09</span>'}<span class="event-date">1 & 2 MEI 2027</span><a href="${event.map}" target="_blank" rel="noopener noreferrer" class="venue">Kompleks Sukan KHTP,<br>Kulim, Kedah ${arrow}</a>${page==='/'?'<span class="coming-stamp">COMING SOON</span>':''}</div>
@@ -35,11 +35,38 @@ function media(){return `<section class="media-section" id="media">${heading('LI
 function fuji(){return `<article class="fuji-feature">${img('fuji-sorotan','Poster Bundle Never Die di hadapan Gunung Fuji, Jepun')}<div><span class="tag">SOROTAN PROMOSI</span><h2>DARI KAKI<br>GUNUNG FUJI</h2><p>Poster Bundle Never Die dibawa ke Jepun — satu kenangan promosi komuniti di kaki Gunung Fuji.</p><p class="story-footnote">JEJAK KOMUNITI <span aria-hidden="true">✦</span> JEPUN</p></div></article>`;}
 function vendorPreview(compact=false){
  const names=['Cikgu Nasir','Bundle Station','Pipers.my','Apai Jitra','ND Bundle','Crossover','Muck Seed','The Paklong Bundlerians','Life Style Bundle','Wandotco','Wak Jamili','Edie Clockwork'];
- return `<section class="vendor-card paper-card" id="vendor">${heading('KOMUNITI VENDOR 2026')}<span class="tag">ARKIB 2026</span><p class="italic">Sebahagian komuniti vendor 2026</p><ol class="vendor-preview">${names.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><button class="button" data-vendors>Lihat senarai penuh 2026 <span aria-hidden="true">→</span></button><small class="review-note">Ejaan nama untuk semakan.</small></section>`;
+ return `<section class="vendor-card paper-card" id="vendor">${heading('KOMUNITI VENDOR 2026')}<span class="tag">ARKIB 2026</span><p class="italic">Sebahagian komuniti vendor 2026</p><ol class="vendor-preview">${names.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${button('Lihat senarai penuh 2026','/komuniti#direktori')}</section>`;
 }
-function vendorDialog(){
- let vendorNames=[];try{vendorNames=readFileSync('content/vendors.txt','utf8').split('\n').filter(Boolean);}catch{}
- return `<dialog id="vendor-dialog" aria-labelledby="vendor-title"><div class="dialog-head"><div><p class="eyebrow">ARKIB 2026</p><h2 id="vendor-title">Komuniti vendor</h2></div><button class="close-dialog" aria-label="Tutup senarai vendor">×</button></div><label class="search-label">Cari nama vendor<input id="vendor-search" type="search" placeholder="Contoh: Bundle Station" autocomplete="off"></label><p class="review-note">Transkripsi daripada rekod 2026. Ejaan nama untuk semakan.</p><ol class="vendor-full">${vendorNames.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><p id="vendor-empty" hidden>Tiada nama yang sepadan.</p><a class="text-link" href="/downloads/vendor-2026.txt" download>Muat turun senarai teks ↓</a></dialog>`;
+function vendorSection(title,names,note=''){
+ return `<section class="directory-list"><h3>${title} <span>${names.length}</span></h3>
+ ${note?`<p>${note}</p>`:''}
+ <ol>${names.map((name,i)=>`<li value="${i+1}"><span aria-hidden="true">${String(i+1).padStart(3,'0')}</span><b>${esc(name)}</b></li>`).join('')}</ol></section>`;
+}
+
+export function community(){
+ const letters=[...new Set([...vendors,...additionalVendors].map(name=>name[0].toUpperCase()))].sort();
+ return `<main id="main" class="community-page">${breadcrumb('Komuniti')}
+ <section class="vendor-intro">
+  <div><span class="tag">KULIM &nbsp; ★ &nbsp; ARKIB 2026</span>
+   <h1>Komuniti <em>Vendor</em></h1>
+   <p>Kenali peniaga yang membawa koleksi bundle dan vintage mereka ke Bundle Neverdie Festival 2026 di Kulim.</p>
+  </div>
+  <figure><img src="/kenangan/p125.jpg" alt="Tiga sahabat berbual di gerai pakaian bundle" fetchpriority="high"></figure>
+ </section>
+ <section id="direktori">
+  <div class="directory-head"><h2>Direktori vendor</h2><a href="/downloads/vendor-2026.txt" download>Muat turun senarai <span aria-hidden="true">↓</span></a></div>
+  <div id="vendor-tools" hidden>
+   <div class="vendor-search"><label for="vendor-search">Cari vendor</label><input type="search" id="vendor-search" placeholder="Taip nama vendor" autocomplete="off"><button type="button" id="vendor-reset">Set semula</button></div>
+   <div class="initials" role="group" aria-label="Tapis mengikut huruf pertama">
+    ${['',...letters].map(letter=>`<button type="button" data-initial="${letter}" aria-pressed="${!letter}">${letter||'Semua'}</button>`).join('')}
+   </div>
+   <p role="status" id="vendor-status"></p>
+  </div>
+  ${vendorSection('Senarai utama',vendors)}
+  ${vendorSection('Nama tambahan dalam rekod tapak',additionalVendors,'Sesetengah nama mungkin merujuk kepada vendor dalam senarai utama dengan ejaan yang berbeza.')}
+ </section>
+ <div class="join-community"><h2>Sertai komuniti</h2>${button('Facebook Brotherhood',event.group)}</div>
+ ${closing()}</main>`;
 }
 
 export function home(){return `<main id="main" class="home-page">
@@ -55,7 +82,7 @@ export function about(){return `<main id="main" class="about-page">${breadcrumb(
  <section class="social-section">${heading('DUA SALURAN, SATU KOMUNITI.')}<div class="social-grid"><article class="paper-card social-card">${img('facebook-group-avatar','Artwork kumpulan Bundle Never Die Brotherhood','avatar')}<div><h3><span class="facebook-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.3 21v-8.2h2.8l.4-3.2h-3.2v-2c0-.9.3-1.5 1.6-1.5h1.7V3.2c-.3 0-1.3-.2-2.5-.2-2.5 0-4.2 1.5-4.2 4.3v2.4H8.1v3.2h2.8V21z"/></svg></span> Bundle Never Die<br>(brotherhood)</h3><p class="eyebrow">KUMPULAN FACEBOOK • PERSENDIRIAN</p><p class="italic">Ruang komuniti untuk berhubung dan berkongsi minat bundle & vintage.</p>${button('Sertai kumpulan',event.group)}</div></article><article class="paper-card social-card">${img('facebook-page-avatar','Artwork halaman Kulim bundle never die','avatar')}<div><h3><span class="facebook-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.3 21v-8.2h2.8l.4-3.2h-3.2v-2c0-.9.3-1.5 1.6-1.5h1.7V3.2c-.3 0-1.3-.2-2.5-.2-2.5 0-4.2 1.5-4.2 4.3v2.4H8.1v3.2h2.8V21z"/></svg></span> Kulim bundle<br>never die</h3><p class="eyebrow">HALAMAN FACEBOOK</p><p class="italic">Ikuti cerita, foto dan perkembangan komuniti Bundle Neverdie.</p>${button('Ikuti halaman',event.page)}</div></article></div></section>
  <section class="international-section"><h2>SAHABAT MERENTAS SEMPADAN.</h2><p class="country-line">${countries}</p><p class="italic">Terima kasih kepada sahabat dari luar negara yang hadir menyokong acara dan komuniti bundle kita.</p><div class="international-triptych">${[['international-02','Sahabat memilih pakaian bundle'],['international-03','Dua pengunjung bersama baju vintage'],['international-05','Dua sahabat menunjukkan koleksi mereka']].map(([p,a])=>`<figure>${img(p,a)}</figure>`).join('')}</div><p class="italic">Sokongan yang menyatukan minat, cerita dan persahabatan.</p>${button('Lihat sorotan antarabangsa','/sorotan#antarabangsa')}</section>
  <div class="about-bottom">${vendorPreview(true)}<article class="tour-card paper-card"><h2>KOMUNITI DALAM<br>PERJALANAN</h2><span class="tag">BUNDLE NEVERDIE FESTIVAL TOUR</span><p class="eyebrow">ALOR SETAR, KEDAH • DISEMBER 2025</p>${img('tour-06','Tiga sahabat di Tour Alor Setar Disember 2025')}<p class="italic">Kenangan pertemuan, peniaga dan sahabat di Alor Setar.</p>${button('Lihat sorotan tour 2025','/sorotan#tour-2025')}</article></div>
- ${closing()}</main>${vendorDialog()}`;}
+ ${closing()}</main>`;}
 
 export function program(){return `<main id="main" class="program-page">${breadcrumb('Program')}<section class="page-intro"><p class="eyebrow ruled">VOL. 09 • 2027</p>${titleArt(1,'title-program','PROGRAM FESTIVAL','intro-art')}<p>Dua hari untuk peniaga, pengumpul dan komuniti.</p><div class="program-date"><strong>${icon('calendar')}1 & 2 MEI 2027</strong><span>${icon('pin')}Kompleks Sukan KHTP,<br>Kulim, Kedah</span><span class="coming-stamp">COMING SOON</span></div></section>
  <figure class="program-hero">${img('program-racks','Dua sahabat di celah rak pakaian bundle','parallax-image',true)}</figure>

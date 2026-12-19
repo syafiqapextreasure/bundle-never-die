@@ -1,6 +1,6 @@
 # Bundle Neverdie Festival
 
-Five responsive, static-first pages for **Vol. 09 · 1 & 2 Mei 2027 · Kompleks Sukan KHTP, Kulim, Kedah**. A small Cloudflare Worker supplies canonical URLs, sitemap, redirects and security headers. No framework or client-side routing dependency.
+Six responsive, static-first pages for **Vol. 09 · 1 & 2 Mei 2027 · Kompleks Sukan KHTP, Kulim, Kedah**. A small Cloudflare Worker supplies canonical URLs, sitemap, redirects and security headers. No framework or client-side routing dependency.
 
 ## Run locally
 
@@ -45,12 +45,13 @@ In Search Console, verify the Domain property `bundleneverdie.com` using Google'
 ## Pages and editing
 
 - `/` — Utama
-- `/tentang` — community story, Facebook channels and searchable 2026 vendor archive
+- `/tentang` — community story, Facebook channels and a vendor preview
+- `/komuniti` — searchable 2026 vendor archive with a downloadable index
 - `/program` — 2027 overview, pending timetable, calendar download and FAQ
 - `/sorotan` — separate past events, international support and media
 - `/galeri` — photo albums, keyboard-accessible lightbox and five event videos; linked only from Sorotan
 
-Edit content in `src/data.mjs` and `src/pages.mjs`; edit styles in `public/styles.css`. `content/vendors.txt` is the 2026 spelling-review list. The full transcription is also downloadable. This is **not** a confirmed 2027 vendor list.
+Edit content in `src/data.mjs` and `src/pages.mjs`; edit styles in `public/styles.css`. `content/vendors.txt` and `content/vendors-tambahan.txt` supply the two parts of the 2026 directory. The full transcription is also downloadable. This is **not** a confirmed 2027 vendor list.
 
 Article hours, admission fees and the detailed 2027 schedule remain unannounced. The Kita Reporters card opens the supplied clipping because an original article URL could not be verified. If a verified URL becomes available, save it in `content/kita-article-url.txt` and change that card's label to “Baca artikel”.
 

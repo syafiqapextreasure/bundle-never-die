@@ -3,7 +3,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
 import worker from '../src/worker.mjs';
 const root=resolve('dist');
-const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.woff2':'font/woff2','.ttf':'font/ttf','.json':'application/json','.txt':'text/plain; charset=utf-8','.ics':'text/calendar; charset=utf-8','.mp4':'video/mp4'};
+const types={'.pdf':'application/pdf','.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.woff2':'font/woff2','.ttf':'font/ttf','.json':'application/json','.txt':'text/plain; charset=utf-8','.ics':'text/calendar; charset=utf-8','.mp4':'video/mp4'};
 const env={ASSETS:{async fetch(req){
  const url=new URL(req.url); let path=decodeURIComponent(url.pathname);
  if(path==='/')path='/index.html'; else if(!extname(path))path+='.html';
