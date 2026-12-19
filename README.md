@@ -48,7 +48,7 @@ In Search Console, verify the Domain property `bundleneverdie.com` using Google'
 - `/tentang` — community story, Facebook channels and searchable 2026 vendor archive
 - `/program` — 2027 overview, pending timetable, calendar download and FAQ
 - `/sorotan` — separate past events, international support and media
-- `/galeri` — photo albums, keyboard-accessible lightbox and original 2026 video; linked only from Sorotan
+- `/galeri` — photo albums, keyboard-accessible lightbox and five event videos; linked only from Sorotan
 
 Edit content in `src/data.mjs` and `src/pages.mjs`; edit styles in `public/styles.css`. `content/vendors.txt` is the 2026 spelling-review list. The full transcription is also downloadable. This is **not** a confirmed 2027 vendor list.
 
@@ -58,13 +58,11 @@ Article hours, admission fees and the detailed 2027 schedule remain unannounced.
 
 ### Adding album photographs
 
-Edit `content/albums.json`. Its keys are `antarabangsa`, `tour` and `komuniti`. Each photo entry is `["asset-name", "Visible caption", "Accessible photo description"]`. Put the corresponding native-resolution, optimized WebP at `public/assets/asset-name.webp`. Optional smaller variants can be added to `public/assets/asset-manifest.json` for thumbnail delivery. Run `npm run build` and `npm test` afterward.
+Edit `content/albums.json` to update Buku Kenangan. The event keys are `komuniti`, `tour` and `returns`. The `antarabangsa` collection is accessible through Sorotan and the gallery footer. Each entry contains a Malay caption (`title`), subject (`cat`), thumbnail (`thumb`), full file (`src`) and vertical focus percentage (`y`). Videos also have a `duration` label. Put new media in `public/kenangan/`. Keep private inventory notes and WhatsApp filenames outside the public directory.
 
-The gallery presents a responsive photograph grid first. Clicking a preview opens the original-resolution photograph in a lightbox with previous/next controls, keyboard arrows and Escape to close. Albums initially show 12 previews; “Paparkan lagi” reveals the next 12. This supports 80 photographs per album without showing a large detail image before the visitor chooses one. Existing albums contain the actual supplied photos only. Keep names unique within each album and preserve the correct event/year.
+Ten prints appear at a time. Select a thumbnail to open the viewer. Use arrow keys, swipe or the on-screen buttons to move through the filtered album. Escape closes it. Run `npm run build` and `npm test` after changes.
 
-See the [3 November visual revision](docs/REVIEW-2026-11-03.md) for the larger typography, paper layers, restored banner details and carousel changes.
-
-Owner-supplied event photos are retained at native resolution with lossless WebP compression and separately resized responsive variants. Generated approved artwork supplies the masthead, key display lettering, icons, paper and still-life. Small promotional-card crops have been replaced with original event photographs. Real HTML heading text accompanies display lettering for accessibility and search. Body text uses self-hosted licensed fonts; font license files are included.
+The gallery uses WebP previews, original JPEGs and clean excerpts from supplied screenshots. Generated approved artwork supplies the masthead, key display lettering, icons, paper and still-life. Small promotional-card crops have been replaced with original event photographs. Real HTML heading text accompanies display lettering for accessibility and search. Body text uses self-hosted licensed fonts; font license files are included.
 
 The new red background was made with the authorized built-in ImageGen tool. Its exact underlying model is not selectable or asserted as GPT Image 2. Small crops retain the resolution limits of their approved source art; lossless compression does not invent new detail. Generated promotional images are not used as documentary gallery photos.
 

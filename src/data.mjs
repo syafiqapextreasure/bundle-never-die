@@ -12,13 +12,11 @@ export const meta = {
  '/tentang': ['Tentang Komuniti & Brotherhood · Bundle Neverdie Festival', 'Kenali komuniti Bundle Neverdie: ruang untuk peniaga bundle dan vintage, usaha bersama brotherhood dan persahabatan merentas sempadan.'],
  '/program': ['Program 2027 · 1–2 Mei · Bundle Neverdie Festival Kulim', 'Program Bundle Neverdie Festival Vol. 09 pada 1 & 2 Mei 2027 di Kulim, Kedah. Jualan bundle dan vintage, ruang peniaga serta pertemuan komuniti.'],
  '/sorotan': ['Sorotan Acara & Tour · Bundle Neverdie Festival', 'Imbas kembali acara Bundle Neverdie 2026, Tour Alor Setar Disember 2025, Returns Ogos 2025 dan cerita komuniti antarabangsa.'],
- '/galeri': ['Galeri Komuniti & Tour Alor Setar · Bundle Neverdie Festival', 'Album foto penyokong antarabangsa, komuniti bundle dan vintage, serta Bundle Neverdie Festival Tour Alor Setar, Kedah, Disember 2025.']
+ '/galeri': ['Buku Kenangan · Galeri Bundle Neverdie Festival', 'Foto dan video Kulim 2026, Tour Alor Setar Disember 2025, Returns Ogos 2025 dan sahabat antarabangsa.']
 };
 // Build-time only; never imported by the deployed Worker.
-const albums=JSON.parse(readFileSync(new URL('../content/albums.json', import.meta.url),'utf8'));
-export const international=albums.antarabangsa;
-export const tour=albums.tour;
-export const community=albums.komuniti;
+export const albums=JSON.parse(readFileSync(new URL('../content/albums.json', import.meta.url),'utf8'));
+
 export const faq = [
  ['Bilakah Bundle Neverdie Festival 2027?', 'Pada 1 & 2 Mei 2027, untuk Vol. 09.'],
  ['Di manakah festival berlangsung?', 'Di Kompleks Sukan KHTP, Kulim, Kedah.'],
