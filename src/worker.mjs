@@ -2,15 +2,30 @@ import { routes } from './routes.mjs';
 
 const productionOrigin = 'https://www.bundleneverdie.com';
 const productionHosts = new Set(['bundleneverdie.com', 'www.bundleneverdie.com']);
-// Initialise the queue immediately. Discover the async library after the
-// first-screen resources, preserving early page views and click events.
-const googleLibrary = '<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZWP1RDB3S9" fetchpriority="low"></script>';
+// Queue the initial page view before gallery navigation. Keep the
+// analytics download off the critical path, starting early on interaction.
 const googleTag = `<!-- Google tag (gtag.js) -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-ZWP1RDB3S9');
+  (function(){
+    const events=['load','pointerdown','keydown','pagehide'];
+    const fallback=setTimeout(start,2000);
+    function start(){
+      clearTimeout(fallback);
+      for(const name of events)window.removeEventListener(name,start,name!=='load');
+      document.removeEventListener('visibilitychange',start);
+      const tag=document.createElement('script');
+      tag.async=true;
+      tag.fetchPriority='low';
+      tag.src='https://www.googletagmanager.com/gtag/js?id=G-ZWP1RDB3S9';
+      document.head.append(tag);
+    }
+    for(const name of events)window.addEventListener(name,start,{capture:name!=='load',once:true});
+    document.addEventListener('visibilitychange',start,{once:true});
+  })();
 </script>`;
 
 export default {
@@ -43,8 +58,7 @@ export default {
   // Inject only on the public domain so local previews and QA do not send GA events.
   const body = request.method==='HEAD' ? null : (await asset.text())
    .replaceAll('__SITE_ORIGIN__', origin)
-   .replace('<head>', '<head>' + (isProduction ? googleTag : ''))
-   .replace('</head>', (isProduction ? googleLibrary : '') + '</head>');
+   .replace('<head>', '<head>' + (isProduction ? googleTag : ''));
   const headers = new Headers(asset.headers);
   headers.delete('content-length'); headers.delete('etag');
   headers.set('content-type','text/html; charset=utf-8');

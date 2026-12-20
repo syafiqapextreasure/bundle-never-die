@@ -5,11 +5,12 @@ export const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').rep
 const base='public/assets/';
 const manifest=JSON.parse(readFileSync(base+'asset-manifest.json','utf8'));
 export function img(name,alt,cls='',priority=false,sizes='(max-width: 760px) 100vw, min(48vw, 900px)',eager=priority){
- if(name==='brand-masthead')return `<img class="${cls}" src="/assets/brand-masthead.svg" width="672" height="144" alt="${esc(alt)}" decoding="async" ${priority?'fetchpriority="high"':''}>`;
+ if(name==='brand-masthead')return `<img class="${cls}" src="/assets/brand-masthead.svg" width="672" height="144" alt="${esc(alt)}" ${priority?'fetchpriority="high"':'loading="lazy" decoding="async"'}>`;
  const src='/assets/'+name+'.webp';
  const asset=manifest[name];
  const variants=(asset?.variants||[]).map(v=>`${v.src} ${v.width}w`);
  const tag=`<img class="${cls}" src="${src}" ${asset?`width="${asset.width}" height="${asset.height}"`:''} ${variants.length?`srcset="${variants.join(', ')}" sizes="${sizes}"`:''} alt="${esc(alt)}" loading="${eager?'eager':'lazy'}" decoding="async" ${priority?'fetchpriority="high"':''}>`;
+ if(priority)return tag.replace(' decoding="async"','');
  if(eager)return tag;
  // Native lazy loading can start several screens ahead on slow connections.
  // Keep responsive markup available to non-scripted visitors and crawlers.

@@ -12,6 +12,7 @@
     "deploy": "npm run build && wrangler deploy"
   },
   "devDependencies": {
+    "postcss": "^8.5.35",
     "wrangler": "^4.0.0"
   }
 }

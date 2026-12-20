@@ -57,7 +57,7 @@ test('GA4 is installed once on every production HTML page, including 404, and ab
  for(const route of [...routes,'/missing']){
   const response=await worker.fetch(new Request('https://www.bundleneverdie.com'+route),env);
   const html=await response.text();
-  assert.equal((html.match(/<script async src="https:\/\/www.googletagmanager.com\/gtag\/js\?id=G-ZWP1RDB3S9"/g)||[]).length,1);
+  assert.equal((html.match(/https:\/\/www.googletagmanager.com\/gtag\/js\?id=G-ZWP1RDB3S9/g)||[]).length,1);
   assert.equal((html.match(/gtag\('config', 'G-ZWP1RDB3S9'\)/g)||[]).length,1);
   assert.match(html,/<head><!-- Google tag/);
   assert.ok(html.indexOf("gtag('config'")<html.indexOf('googletagmanager.com'));
@@ -65,6 +65,26 @@ test('GA4 is installed once on every production HTML page, including 404, and ab
  for(const origin of ['http://127.0.0.1:4173','https://preview.workers.dev']){
   const html=await (await worker.fetch(new Request(origin+'/'),{...env,SITE_URL:'https://www.bundleneverdie.com'})).text();
   assert.ok(!html.includes('googletagmanager.com'));assert.ok(!html.includes('G-ZWP1RDB3S9'));
+ }
+});
+
+test('analytics flushes on load or early interaction exactly once',async()=>{
+ const html=await (await worker.fetch(new Request('https://www.bundleneverdie.com/'),env)).text();
+ const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+ for(const first of ['load','pointerdown','keydown','visibilitychange','pagehide','timeout']){
+  const tags=[],handlers=new Map();
+  const events={addEventListener:(type,cb)=>handlers.set(type,cb),removeEventListener:type=>handlers.delete(type)};
+  const context={...events,document:{...events,head:{append:tag=>tags.push(tag)},createElement:()=>({})},
+   setTimeout:cb=>handlers.set('timeout',cb),clearTimeout:()=>handlers.delete('timeout')};
+  context.window=context;
+  runInNewContext(script,context);
+  assert.equal(tags.length,0);
+  context.gtag('event','poster_click');
+  assert.deepEqual(Array.from(context.dataLayer,x=>x[0]),['js','config','event']);
+  handlers.get(first)();
+  for(const cb of [...handlers.values()])cb();
+  assert.equal(tags.length,1);
+  assert.equal(tags[0].src,'https://www.googletagmanager.com/gtag/js?id=G-ZWP1RDB3S9');
  }
 });
 
@@ -179,6 +199,10 @@ test('mobile delivery prioritises the first screen and preserves no-script photo
   const html=await (await request(path)).text();
   assert.match(html,/newspaper-paper-tile\.webp" as="image" media="\(max-width:760px\)"/);
   assert.equal(html.includes('src="/carousels.js"'),path==='/');
+  assert.match(html,/\.nav-row nav\.is-open/);
+  assert.equal(html.includes('.program-rows{'),path==='/program');
+  assert.equal(html.includes('.book-top{'),path==='/galeri');
+  if(path==='/tentang')assert.match(html,/\.route-tentang \.closing/);
   if(path==='/komuniti')assert.match(html,/rel="preload" as="image" href="\/kenangan\/p125.jpg"/);
   assert.doesNotMatch(html,/swapunicode-range|rel="stylesheet"/);
   for(const [,src] of html.matchAll(/href="(\/fonts\/[^"]+-core\.woff2)"/g))assert.ok((await stat('dist'+src)).size);

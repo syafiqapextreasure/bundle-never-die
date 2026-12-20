@@ -64,9 +64,10 @@ function book(){
      image.src=image.dataset.thumb;
      thumbnails.unobserve(image);
    }
- },{rootMargin:'140px 0px'});
+ },{rootMargin:'90px 0px'});
  function append(){
    const initial=shown;
+   const batch=document.createDocumentFragment();
    for(;shown<Math.min(initial+10,list.length);shown++){
      const i=shown,x=list[i],card=el('button',null,'print');
      if([1,3,7].includes(i%10)&&!x.duration)card.classList.add('tape');
@@ -79,8 +80,10 @@ function book(){
      card.append(image,caption);
      if(x.duration)card.append(el('span','▶ Video  '+x.duration,'video-tag'));
      card.onclick=()=>openItem(i,card);
-     $('prints').append(card);observer.observe(card)
+     batch.append(card);
    }
+   for(const card of batch.children)observer.observe(card);
+   $('prints').append(batch);
    $('more').hidden=shown===list.length;
    $('progress').textContent=shown+' daripada '+list.length;
  }

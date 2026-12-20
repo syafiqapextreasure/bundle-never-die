@@ -15,7 +15,7 @@ if(pending.length && 'IntersectionObserver' in window && !document.documentEleme
   for(const {target,isIntersecting,boundingClientRect} of entries)if(isIntersecting){
    loadPhoto(target,boundingClientRect.top>=innerHeight);nearby.unobserve(target);
   }
- },{rootMargin:'380px 0px'});
+ },{rootMargin:'180px 0px'});
  pending.forEach(img=>nearby.observe(img));
  addEventListener('beforeprint',()=>pending.forEach(img=>loadPhoto(img)));
 }else pending.forEach(img=>loadPhoto(img));
@@ -67,9 +67,28 @@ document.addEventListener('click',e=>{
   window.gtag('event',action);
  }
 });
-const motion=matchMedia('(prefers-reduced-motion: reduce)');let scheduled=false;
-const moving=$$('.parallax-image');
-function parallax(){scheduled=false;for(const el of moving){const rect=el.parentElement.getBoundingClientRect();const offset=motion.matches?0:Math.max(-14,Math.min(14,(innerHeight/2-rect.top-rect.height/2)*.035));el.style.setProperty('--parallax',`${offset}px`);}}
-if(moving.length)addEventListener('scroll',()=>{if(!scheduled&&!motion.matches){scheduled=true;requestAnimationFrame(parallax);}},{passive:true});
-motion.addEventListener('change',parallax);
-if(moving.length)requestAnimationFrame(parallax);
+// Use the browser's layout results instead of forcing a layout during startup.
+const moving=$('.parallax-image');
+if(moving){
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const frame=moving.parentElement;
+ let scheduled=false,active=false;
+ function position(rect){
+  const offset=motion.matches?0:Math.max(-14,Math.min(14,(innerHeight/2-rect.top-rect.height/2)*.035));
+  moving.style.setProperty('--parallax',offset+'px');
+ }
+ function update(){
+  if(!active||scheduled)return;
+  scheduled=true;
+  requestAnimationFrame(()=>{scheduled=false;position(frame.getBoundingClientRect())});
+ }
+ if('IntersectionObserver' in window){
+  new IntersectionObserver(([entry])=>{
+   active=entry.isIntersecting;
+   if(active)position(entry.boundingClientRect);
+  },{rootMargin:'100px'}).observe(frame);
+ }else{active=true;update()}
+ addEventListener('scroll',()=>{if(!motion.matches)update()},{passive:true});
+ addEventListener('resize',update);
+ motion.addEventListener('change',update);
+}

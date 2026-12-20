@@ -232,3 +232,16 @@ body{background:linear-gradient(#f6edda88,#f6edda88),#e8dbc2 url('/assets/newspa
  .red-panel{background-image:var(--wine);background-size:112.5px auto}
  .section-tabs a:first-child,.section-tabs button[aria-pressed=true]{background-image:var(--wine)}
 }
+
+/* Only lay out distant groups as they approach the mobile viewport. Keep their
+   measured heights for return scrolling. Printing and full page captures
+   need every section laid out at once. */
+@media screen and (max-width:760px){
+ html:not([data-capture]) :is(.schedule,.faq-section,.social-section,.home-history,.media-section,.about-bottom,.cross-border-strip,.closing,.home-closing,.site-footer){
+  content-visibility:auto;
+  contain-intrinsic-block-size:auto 360px;
+  overflow-clip-margin:24px;
+ }
+ html:not([data-capture]) .site-footer{contain-intrinsic-block-size:auto 190px}
+ html:not([data-capture]) .directory-list li{content-visibility:auto;contain-intrinsic-block-size:auto 23.8px}
+}
